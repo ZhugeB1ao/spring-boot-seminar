@@ -13,11 +13,11 @@ public class Product {
 
 	@Column(name = "name", columnDefinition = "NVARCHAR(255)")
 	@NotBlank(message = "Name is required!")  //validation từ form  nhập đưa lên
-	@Size(min = 5, max = 50, message = "Name length must be between 5...50 characters")
-	@Pattern(
-			regexp = "^(\\p{Lu}\\p{Ll}+)(\\s\\p{Lu}\\p{Ll}+)*$",
-			message = "Each word must start with a capital letter, contain only letters (Unicode), no numbers or special characters, and no extra whitespace"
-	)
+	@Size(min = 4, max = 50, message = "Name length must be between 4...50 characters")
+//	@Pattern(
+//			regexp = "^(\\p{Lu}\\p{Ll}+)(\\s\\p{Lu}\\p{Ll}+)*$",
+//			message = "Each word must start with a capital letter, contain only letters (Unicode), no numbers or special characters, and no extra whitespace"
+//	)
 	private String name;
 
 	@Column(name = "image_url")
@@ -27,25 +27,28 @@ public class Product {
 	@JoinColumn(name = "category_id", referencedColumnName = "id")
 	private Category category;
 
-	@NotBlank(message = "Quantity is required!")
+	@NotNull(message = "Quantity is required!")
+	@Min(value = 1, message = "Quantity must be at least 1")
 	@Column(name = "quantity")
 	private Integer quantity;
 
 	@Column(name = "price")
-	@NotBlank(message = "Price is required!")
+	@NotNull(message = "Price is required!")
+	@Min(value = 1, message = "Price must be at least 1")
 	private Integer price;
 
 	@Column(name = "weight")
-	@NotBlank(message = "Weight is required!")
+	@NotNull(message = "Weight is required!")
+	@Min(value = 1, message = "Weight must be at least 1")
 	private Integer weight;
 
 	@Column(name = "description", columnDefinition = "NVARCHAR(255)")
-	@NotBlank(message = "Quantity is required!")
-	@Size(min = 5, max = 250, message = "Name length must be between 5...250 characters")
-	@Pattern(
-			regexp = "^(\\p{Lu}\\p{Ll}+)(\\s\\p{Lu}\\p{Ll}+)*$",
-			message = "Each word must start with a capital letter, contain only letters (Unicode), no numbers or special characters, and no extra whitespace"
-	)
+	@NotBlank(message = "Description is required!")
+	@Size(min = 5, max = 250, message = "Description length must be between 5...250 characters")
+//	@Pattern(
+//			regexp = "^(\\p{Lu}\\p{Ll}+)(\\s\\p{Lu}\\p{Ll}+)*$",
+//			message = "Each word must start with a capital letter, contain only letters (Unicode), no numbers or special characters, and no extra whitespace"
+//	)
 	private String description;
 
 	public Product() {}

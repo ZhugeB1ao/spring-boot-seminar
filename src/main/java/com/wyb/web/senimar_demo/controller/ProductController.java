@@ -58,6 +58,49 @@ public class ProductController {
                             @RequestParam("categoryid") Long categoryId,
                             RedirectAttributes redirectAttributes) {
         try {
+            // Trim whitespace from name and description
+            name = name.trim();
+            description = description.trim();
+
+            // Validate name
+            if (name.isEmpty()) {
+                redirectAttributes.addFlashAttribute("error", "Product name cannot be empty!");
+                return "redirect:/admin/products/add";
+            }
+
+            if (name.length() < 4 || name.length() > 50) {
+                redirectAttributes.addFlashAttribute("error", "Product name length must be between 4...50 characters");
+                return "redirect:/admin/products/add";
+            }
+
+            // Validate description
+            if (description.isEmpty()) {
+                redirectAttributes.addFlashAttribute("error", "Product description cannot be empty!");
+                return "redirect:/admin/products/add";
+            }
+
+            if (description.length() < 5 || description.length() > 250) {
+                redirectAttributes.addFlashAttribute("error", "Description length must be between 5...250 characters");
+                return "redirect:/admin/products/add";
+            }
+
+            // Validate numeric fields
+            if (price == null || price < 1) {
+                redirectAttributes.addFlashAttribute("error", "Price must be at least 1!");
+                return "redirect:/admin/products/add";
+            }
+
+            if (quantity == null || quantity < 1) {
+                redirectAttributes.addFlashAttribute("error", "Quantity must be at least 1!");
+                return "redirect:/admin/products/add";
+            }
+
+            if (weight == null || weight < 1) {
+                redirectAttributes.addFlashAttribute("error", "Weight must be at least 1!");
+                return "redirect:/admin/products/add";
+            }
+
+            // Validate category
             Optional<Category> categoryOpt = categoryService.getCategoryById(categoryId);
             if (!categoryOpt.isPresent()) {
                 redirectAttributes.addFlashAttribute("error", "Category not found!");
@@ -113,6 +156,49 @@ public class ProductController {
                                @RequestParam("categoryid") Long categoryId,
                                RedirectAttributes redirectAttributes) {
         try {
+            // Trim whitespace from name and description
+            name = name.trim();
+            description = description.trim();
+
+            // Validate name
+            if (name.isEmpty()) {
+                redirectAttributes.addFlashAttribute("error", "Product name cannot be empty!");
+                return "redirect:/admin/products/update/" + id;
+            }
+
+            if (name.length() < 4 || name.length() > 50) {
+                redirectAttributes.addFlashAttribute("error", "Product name length must be between 4...50 characters");
+                return "redirect:/admin/products/update/" + id;
+            }
+
+            // Validate description
+            if (description.isEmpty()) {
+                redirectAttributes.addFlashAttribute("error", "Product description cannot be empty!");
+                return "redirect:/admin/products/update/" + id;
+            }
+
+            if (description.length() < 5 || description.length() > 250) {
+                redirectAttributes.addFlashAttribute("error", "Description length must be between 5...250 characters");
+                return "redirect:/admin/products/update/" + id;
+            }
+
+            // Validate numeric fields
+            if (price == null || price < 1) {
+                redirectAttributes.addFlashAttribute("error", "Price must be at least 1!");
+                return "redirect:/admin/products/update/" + id;
+            }
+
+            if (quantity == null || quantity < 1) {
+                redirectAttributes.addFlashAttribute("error", "Quantity must be at least 1!");
+                return "redirect:/admin/products/update/" + id;
+            }
+
+            if (weight == null || weight < 1) {
+                redirectAttributes.addFlashAttribute("error", "Weight must be at least 1!");
+                return "redirect:/admin/products/update/" + id;
+            }
+
+            // Validate category
             Optional<Category> categoryOpt = categoryService.getCategoryById(categoryId);
             if (!categoryOpt.isPresent()) {
                 redirectAttributes.addFlashAttribute("error", "Category not found!");
